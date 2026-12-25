@@ -9,6 +9,7 @@
 | Arcade button with LED (COM/NC/NO microswitch) | 1 | The button |
 | 38 kHz IR LED (from IR module kit) | 1 | Sends commands to the disco light |
 | Herdio 4" flush-mount ceiling speakers | 1 pair | Audio |
+| TP-Link HS200 smart wall switch | 1 | Room light, switched by Home Assistant |
 | Ground loop isolator (3.5 mm) | 1 | Removes speaker hum |
 | Cat6 patch cable, 1.5 ft | 3 | Networking |
 | 4.7 kΩ resistor | 1 | GPIO22 external pull-up |

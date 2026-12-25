@@ -12,9 +12,12 @@ SSD, PSU, ceiling speakers.
 - Bugs: duplicate `on_click` keys made the YAML invalid. GPIO5 is a strapping pin, so it was avoided.
 - Learned the arcade microswitch pinout: COM / NC / NO.
 
-## Feb 22–27, 2026: install and noise
+## Feb 22–27, 2026: noise and the wired board
 - Static/hum on the speakers. A ground loop isolator on the AUX line fixed it.
 - Switched to a **Waveshare ESP32-P4-ETH** with wired Ethernet.
+
+## Mar 6, 2026: installed on site
+First full run on site.
 
 ## Mar 30, 2026: phantom presses start
 The button sometimes triggered by itself. First theory was microswitch bounce or spring weight.
