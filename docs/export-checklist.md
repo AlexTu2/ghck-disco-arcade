@@ -66,7 +66,7 @@ another file.
 **Drop in `inbox/`:** `configuration.yaml`, the included file if there is one, and the script if there is
 one.
 
-**Will live at (proposed, to confirm):** a new `homeassistant/shell_commands.yaml` holding only the
+**Will live at:** a new `homeassistant/shell_commands.yaml` holding only the
 `shell_command:` block. A script, if there is one, goes beside it in `homeassistant/`. The rest of
 `configuration.yaml` is used for checking and is not committed.
 
@@ -84,7 +84,7 @@ the running service loads instead of assuming.
 
 **Drop in `inbox/`:** the file as `mpd.conf`.
 
-**Will live at (proposed, to confirm):** a new `mpd/mpd.conf`. The repo has no place for MPD files yet,
+**Will live at:** a new `mpd/mpd.conf`. The repo has no place for MPD files yet,
 so this adds one folder.
 
 ## 5. Notes file
@@ -108,6 +108,6 @@ current repo files before anything is committed.
 |---|---|---|
 | Last-flashed ESPHome YAML | `ghck-esp.yaml` | `esphome/ghck-esp.yaml` |
 | All Home Assistant automations | `automations.yaml` | `homeassistant/automations.yaml` |
-| `shell_command.set_mpd_volume` | `configuration.yaml`, plus any include or script | `homeassistant/shell_commands.yaml` (proposed) |
-| MPD config | `mpd.conf` | `mpd/mpd.conf` (proposed) |
+| `shell_command.set_mpd_volume` | `configuration.yaml`, plus any include or script | `homeassistant/shell_commands.yaml` |
+| MPD config | `mpd.conf` | `mpd/mpd.conf` |
 | Notes | `notes.txt` | not committed |
