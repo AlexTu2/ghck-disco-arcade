@@ -97,6 +97,8 @@ Add `inbox/notes.txt` with:
 - The secret names used by the ESPHome YAML.
 - How `input_boolean.automation_active` was created: in the UI (Settings > Helpers) or in
   `configuration.yaml`.
+- The make and model printed on the disco light and on the amplifier. Both are missing from
+  [bill-of-materials.md](bill-of-materials.md).
 - Anything on the unit that differs from this repo and that the files above would not show.
 
 ## When it is all in `inbox/`
