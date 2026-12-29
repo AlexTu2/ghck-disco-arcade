@@ -17,7 +17,7 @@ whichever computer ran the last `esphome run`.
 **How to find it.**
 
 1. On the build computer, search for `ghck-esp.yaml` and for any other YAML whose `esphome:` `name:` is
-   `esp32-p4-eth`. There may be more than one copy.
+   `esp32-p4-eth`. The file may be named after the device, not `ghck`. There may be more than one copy.
 2. Beside the YAML that was built there is a `.esphome/` folder. Inside it, `build/esp32-p4-eth/` holds
    the last build made from that copy, including a `firmware.bin`. Note that file's modified time.
 3. Find out when the running firmware was compiled. ESPHome prints it in the device's boot log, and Home
@@ -36,7 +36,8 @@ on the build computer.
 ## 2. Home Assistant automations, including "Arcade Off"
 
 **Where it is.** Automations made in the Home Assistant UI are all stored in one file, `automations.yaml`,
-in Home Assistant's config folder (the folder that holds `configuration.yaml`).
+in Home Assistant's config folder (the folder that holds `configuration.yaml`). On DietPi the
+documented location of that folder is `/mnt/dietpi_userdata/homeassistant`.
 
 **How to find it.**
 
