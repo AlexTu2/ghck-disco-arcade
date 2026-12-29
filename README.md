@@ -4,7 +4,7 @@ A big arcade button for the **Good Hood Community Kitchen**. Press it and the ro
 the IR-controlled party light switches on, a short random song plays through the ceiling speakers,
 and the button glows. When the song ends, everything turns back off.
 
-Built Oct 2025 – May 2026. Installed Feb 2026. Stable since the input filter fix on May 8, 2026.
+Built Oct 2025 – May 2026. Installed March 6, 2026. Stable since the input filter fix on May 8, 2026.
 
 ## How it works
 

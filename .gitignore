@@ -5,3 +5,6 @@ secrets.yaml
 .pio/
 *.bin
 *.env
+
+# Raw exports from the unit. Never commit; scrubbed copies go in esphome/ and homeassistant/.
+inbox/

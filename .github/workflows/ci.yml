@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # The version the config was last checked against. Bump it on purpose, not by accident.
+  ESPHOME_VERSION: "2026.12.2"
+  PYTHON_VERSION: "3.13"
+
+jobs:
+  validate:
+    name: Validate firmware config
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install ESPHome
+        run: pip install "esphome==${ESPHOME_VERSION}"
+
+      # A throwaway key made for this run only. The real key never enters this repo or CI.
+      - name: Generate a throwaway API key
+        run: |
+          key="$(openssl rand -base64 32)"
+          echo "::add-mask::${key}"
+          printf 'ghck_api_encryption_key: "%s"\n' "${key}" > esphome/secrets.yaml
+
+      - name: Validate config
+        run: esphome config esphome/ghck-esp.yaml
+
+      - name: Check the infrared codes still decode as documented
+        run: python tools/decode_ir.py
+
+  compile:
+    name: Compile firmware
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Install ESPHome
+        run: pip install "esphome==${ESPHOME_VERSION}"
+
+      # Toolchain and framework downloads. The build folder itself is not cached,
+      # so every run compiles the firmware from scratch.
+      - name: Cache PlatformIO
+        uses: actions/cache@v6
+        with:
+          path: ~/.platformio
+          key: platformio-${{ runner.os }}-esphome-${{ env.ESPHOME_VERSION }}-${{ hashFiles('esphome/ghck-esp.yaml') }}
+          restore-keys: |
+            platformio-${{ runner.os }}-esphome-${{ env.ESPHOME_VERSION }}-
+
+      - name: Generate a throwaway API key
+        run: |
+          key="$(openssl rand -base64 32)"
+          echo "::add-mask::${key}"
+          printf 'ghck_api_encryption_key: "%s"\n' "${key}" > esphome/secrets.yaml
+
+      # Builds only. Nothing here uploads to or talks to a device.
+      - name: Compile
+        run: esphome compile esphome/ghck-esp.yaml
